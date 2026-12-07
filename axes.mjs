@@ -96,3 +96,17 @@ export const AXES = [
   { name: 'RL', axis: makeAxis(([x, y, z]) => [-y, x, z]) },
   { name: 'FB', axis: makeAxis(([x, y, z]) => [x, -z, y]) },
 ];
+
+// All 24 proper rotations, from the images of the +x and +y axes.
+const AXES_VECS = [[1, 0, 0], [-1, 0, 0], [0, 1, 0], [0, -1, 0], [0, 0, 1], [0, 0, -1]];
+const cross = (a, b) => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]];
+export const ROTATIONS = [];
+for (const X of AXES_VECS) for (const Y of AXES_VECS) {
+  if (X[0] * Y[0] + X[1] * Y[1] + X[2] * Y[2] !== 0) continue;
+  const Z = cross(X, Y);
+  ROTATIONS.push(([x, y, z]) => [
+    x * X[0] + y * Y[0] + z * Z[0],
+    x * X[1] + y * Y[1] + z * Z[1],
+    x * X[2] + y * Y[2] + z * Z[2],
+  ]);
+}
