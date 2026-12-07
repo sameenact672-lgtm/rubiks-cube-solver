@@ -8,11 +8,11 @@ A Rubik's Cube solver for make.fun's `rubiks-cube-solver-01-run-20261206` bounty
 
 ## Method
 
-Kociemba two-phase search (the kit's `twophase.mjs`, cubejs-derived) run over all 24 whole-cube orientations, each in its normal and its inverse form (48 configurations). The first configuration takes a first solution of at most 22 moves; every configuration then runs an improving search that only accepts strictly shorter totals, under a shared per-cube node budget (38M nodes per cube). The best solution found wins. All budgets are node counts, never the clock, so two runs on the same set answer byte for byte the same.
+Kociemba two-phase search (the kit's `twophase.mjs`, cubejs-derived) with two search schemes per cube, keeping the best solution found: scheme A runs the three axis orientations (UD, RL, FB), first solution of at most 22 moves, then an improving search at 8M nodes per axis; scheme B runs all 24 whole-cube orientations in normal and inverse form (48 configurations) with trimmed slices (5M nodes for the first three configurations, 1.5M for the rest, 25M fresh nodes per cube). All budgets are node counts, never the clock, so two runs on the same set answer byte for byte the same.
 
 ## Practice-set score
 
-**700,906 / 1,000,000** (official scorer, run twice locally): 10/10 solved, average 19.1 moves, two runs byte-identical. Official baseline is 585,405. Per-instance moves: 19, 20, 20, 19, 19, 19, 20, 19, 20, 16.
+**711,462 / 1,000,000** (official scorer, run twice locally): 10/10 solved, average 18.9 moves, two runs byte-identical. Official baseline is 585,405. Per-instance moves: 19, 20, 19, 19, 19, 19, 20, 18, 20, 16.
 
 ## Run it
 
